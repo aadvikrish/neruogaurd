@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NeuroGuard Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo-section">
+        <div class="logo">🛡️</div>
+
+        <div>
+            <h1>NeuroGuard</h1>
+            <p>Smart Health Monitoring System</p>
+        </div>
+    </div>
+
+    <div class="connection-status">
+        <span class="status-dot"></span>
+        Device Connected
+    </div>
+
+</header>
+
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <button class="nav-item active" onclick="showSection('dashboard', this)">
+            🏠 <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('health', this)">
+            ❤️ <span>Health</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('location', this)">
+            📍 <span>Location</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('alerts', this)">
+            🚨 <span>Alerts</span>
+        </button>
+
+        <button class="nav-item" onclick="showSection('settings', this)">
+            ⚙️ <span>Settings</span>
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="page-section active-section">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Health Dashboard</h2>
+                    <p>Real-time patient monitoring</p>
+                </div>
+
+                <span class="updated">
+                    Last updated:
+                    <span id="lastUpdated">Just now</span>
+                </span>
+            </div>
+
+
+            <div class="vitals-grid">
+
+                <div class="card heart-card">
+                    <div class="card-title">❤️ Heart Rate</div>
+
+                    <div class="value">
+                        <span id="heartRate">72</span>
+                        <small>BPM</small>
+                    </div>
+
+                    <p class="normal">● Normal</p>
+                </div>
+
+
+                <div class="card spo2-card">
+                    <div class="card-title">🩸 Blood Oxygen</div>
+
+                    <div class="value">
+                        <span id="spo2">98</span>
+                        <small>%</small>
+                    </div>
+
+                    <p class="normal">● Normal</p>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-title">🏃 Motion</div>
+
+                    <div class="big-status">
+                        Normal
+                    </div>
+
+                    <p>Movement detected</p>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-title">🛡️ Fall Detection</div>
+
+                    <div class="big-status safe">
+                        SAFE
+                    </div>
+
+                    <p>No fall detected</p>
+                </div>
+
+            </div>
+
+
+            <div class="two-column">
+
+                <div class="card">
+
+                    <h3>Device Status</h3>
+
+                    <div class="info-list">
+
+                        <div>
+                            <span>📡 Sensors</span>
+                            <strong>Connected</strong>
+                        </div>
+
+                        <div>
+                            <span>🔋 Battery</span>
+                            <strong id="battery">86%</strong>
+                        </div>
+
+                        <div>
+                            <span>📶 Wi-Fi</span>
+                            <strong>Connected</strong>
+                        </div>
+
+                        <div>
+                            <span>📍 GPS</span>
+                            <strong>Active</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="card emergency">
+
+                    <h3>🚨 Emergency Control</h3>
+
+                    <p id="emergencyMessage">
+                        System is operating normally.
+                    </p>
+
+                    <button class="sos-button" onclick="sendSOS()">
+                        🆘 SOS EMERGENCY
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= HEALTH ================= -->
+
+        <section id="health" class="page-section">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Health Monitoring</h2>
+                    <p>Detailed health information</p>
+                </div>
+            </div>
+
+
+            <div class="vitals-grid">
+
+                <div class="card heart-card">
+                    <div class="card-title">❤️ Heart Rate</div>
+
+                    <div class="value">
+                        <span id="healthHeartRate">72</span>
+                        <small>BPM</small>
+                    </div>
+
+                    <p class="normal">● Normal</p>
+                </div>
+
+
+                <div class="card spo2-card">
+                    <div class="card-title">🩸 SpO₂</div>
+
+                    <div class="value">
+                        <span id="healthSpo2">98</span>
+                        <small>%</small>
+                    </div>
+
+                    <p class="normal">● Normal</p>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-title">🏃 Activity</div>
+
+                    <div class="big-status">
+                        Normal
+                    </div>
+
+                    <p>Daily movement monitoring</p>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-title">🛡️ Fall Status</div>
+
+                    <div class="big-status safe">
+                        SAFE
+                    </div>
+
+                    <p>No abnormal event detected</p>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>Health Summary</h3>
+
+                <div class="info-list">
+
+                    <div>
+                        <span>Heart Rate</span>
+                        <strong>Normal</strong>
+                    </div>
+
+                    <div>
+                        <span>Blood Oxygen</span>
+                        <strong>Normal</strong>
+                    </div>
+
+                    <div>
+                        <span>Motion</span>
+                        <strong>Normal</strong>
+                    </div>
+
+                    <div>
+                        <span>Fall Detection</span>
+                        <strong>Safe</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= LOCATION ================= -->
+
+        <section id="location" class="page-section">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Live Location</h2>
+                    <p>GPS monitoring</p>
+                </div>
+            </div>
+
+
+            <div class="card location-box">
+
+                <div class="location-icon">
+                    📍
+                </div>
+
+                <h3>GPS Active</h3>
+
+                <p>Current device location</p>
+
+
+                <div class="coordinates">
+
+                    <div>
+                        Latitude
+                        <strong id="latitude">28.6139</strong>
+                    </div>
+
+                    <div>
+                        Longitude
+                        <strong id="longitude">77.2090</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ALERTS ================= -->
+
+        <section id="alerts" class="page-section">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Alerts</h2>
+                    <p>Recent system notifications</p>
+                </div>
+
+                <button class="small-button" onclick="clearAlerts()">
+                    Clear
+                </button>
+            </div>
+
+
+            <div class="card">
+
+                <div id="alertsList">
+
+                    <div class="alert-item">
+                        <span>✓</span>
+
+                        <div>
+                            <strong>System Normal</strong>
+                            <p>All sensors are working correctly.</p>
+                        </div>
+
+                        <time>Now</time>
+                    </div>
+
+
+                    <div class="alert-item">
+                        <span>📡</span>
+
+                        <div>
+                            <strong>Device Connected</strong>
+                            <p>NeuroGuard device is online.</p>
+                        </div>
+
+                        <time>2 min ago</time>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section id="settings" class="page-section">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Device and dashboard settings</p>
+                </div>
+            </div>
+
+
+            <div class="card settings-card">
+
+                <div class="setting">
+                    <div>
+                        <strong>Device Connection</strong>
+                        <p>Keep device connection enabled</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span></span>
+                    </label>
+                </div>
+
+
+                <div class="setting">
+                    <div>
+                        <strong>GPS Tracking</strong>
+                        <p>Enable location monitoring</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span></span>
+                    </label>
+                </div>
+
+
+                <div class="setting">
+                    <div>
+                        <strong>Health Alerts</strong>
+                        <p>Receive health notifications</p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span></span>
+                    </label>
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
